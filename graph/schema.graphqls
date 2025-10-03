@@ -1,0 +1,30 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query {
+  hello(name: String): String!
+  todos(limit: Int, offset: Int): [Todo!]!
+  todo(id: ID!): Todo
+  completedTodos(limit: Int, offset: Int): [Todo!]!
+  pendingTodos(limit: Int, offset: Int): [Todo!]!
+  todoCount: Int!
+}
+
+type Mutation {
+  createTodo(title: String!, description: String): Todo!
+  updateTodo(id: ID!, title: String, description: String, completed: Boolean): Todo!
+  deleteTodo(id: ID!): Boolean!
+  completeTodo(id: ID!): Todo!
+  uncompleteTodo(id: ID!): Todo!
+}
+
+type Todo {
+  id: ID!
+  title: String!
+  description: String
+  completed: Boolean!
+  createdAt: String!
+  updatedAt: String!
+}
